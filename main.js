@@ -10,7 +10,7 @@ const io = new IntersectionObserver((entries)=>{
 }, {threshold: 0.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-// Navbar progress bar only
+// Navbar progress bar
 const progress = document.getElementById('progress');
 function setProgress() {
   const doc = document.documentElement;
@@ -30,6 +30,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
       e.preventDefault();
       const top = target.getBoundingClientRect().top + window.scrollY - 70;
       window.scrollTo({ top, behavior:'smooth' });
+      // Close mobile menu after navigating
+      headerEl.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
     }
   });
 });
@@ -37,9 +40,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
 // Year in footer
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Lightweight tilt effect for cards
+// Lightweight tilt effect (disable on touch/no-hover devices)
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!prefersReducedMotion){
+const noHover = window.matchMedia('(hover: none)').matches;
+if(!prefersReducedMotion && !noHover){
   const maxTilt = 8;
   document.querySelectorAll('.tilt').forEach(el=>{
     el.addEventListener('pointermove', (e)=>{
@@ -54,9 +58,7 @@ if(!prefersReducedMotion){
   });
 }
 
-/* --------- Photo Zoom (hover + click) --------- */
-// Hover zoom is pure CSS (see .portrait .photo-wrap:hover).
-// Here we add click-to-zoom lightbox for mobile & desktop.
+/* --------- Photo Zoom (tap-to-zoom lightbox) --------- */
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lightbox-img');
 const lbClose = document.getElementById('lightbox-close');
@@ -73,9 +75,17 @@ document.querySelectorAll('img[data-zoom]').forEach(img=>{
 function closeLB(){
   lightbox.classList.remove('open');
   lightbox.setAttribute('aria-hidden','true');
-  // clear src after transition for memory
   setTimeout(()=>{ lbImg.src = ''; }, 200);
 }
 lbClose.addEventListener('click', closeLB);
 lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLB(); });
 window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLB(); });
+
+/* --------- Mobile menu toggle --------- */
+const menuBtn = document.querySelector('.menu-btn');
+const headerEl = document.querySelector('header');
+menuBtn.addEventListener('click', ()=>{
+  const open = !headerEl.classList.contains('open');
+  headerEl.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+});

@@ -21,7 +21,14 @@
           <div class="sub">Software Engineering Student • Kuala Lumpur</div>
         </div>
       </div>
-      <nav>
+
+      <!-- Mobile menu button -->
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Nav links -->
+      <nav id="nav-links">
         <a class="link" href="#about">About</a>
         <a class="link" href="#timeline">Timeline</a>
         <a class="link" href="#skills">Skills</a>
@@ -29,6 +36,7 @@
         <a class="cta" href="mailto:kqloh123@gmail.com">Contact</a>
       </nav>
     </div>
+    <!-- Progress bar inside header -->
     <div id="progress" aria-hidden="true"></div>
   </header>
 
@@ -80,7 +88,7 @@
         <h2>Timeline</h2>
       </div>
 
-      <div class="timeline" id="timeline">
+      <div class="timeline">
         <article class="t-item">
           <div class="t-left t-card tilt">
             <h3 class="t-title">Bachelor of Software Engineering — <span class="accent">Y2S1</span></h3>
@@ -113,8 +121,8 @@
             <h3 class="t-title">Diploma in Information Technology — <span class="accent-2">CGPA 3.5601</span></h3>
             <p class="t-sub">Tunku Abdul Rahman University of Management and Technology • 2023 – 2024</p>
             <ul class="t-list">
-              <li>Strong fundamentals in <strong>C</strong>, <strong>Java</strong>, <strong>PHP</strong>, <strong>HTML/CSS</strong>, <strong>JavaScript</strong>, <strong>SQL</strong>.</li>
-              <li>Team projects emphasizing usability and CRUD operations.</li>
+              <li>Graduated with strong fundamentals in <strong>C</strong>, <strong>Java</strong>, <strong>PHP</strong>, <strong>HTML/CSS</strong>, <strong>JavaScript</strong>, and <strong>SQL</strong>.</li>
+              <li>Team projects and system development with focus on usability and CRUD operations.</li>
             </ul>
           </div>
           <div class="t-right"></div>
@@ -126,8 +134,8 @@
             <h3 class="t-title">Warehouse Packer (Part-Time)</h3>
             <p class="t-sub">TANXIN Company • 2023 – 2024</p>
             <ul class="t-list">
-              <li>Inspected products; ensured accurate labeling & documentation.</li>
-              <li>Assisted inventory control; improved workflow with supervisors.</li>
+              <li>Inspected products, ensured accurate labeling & documentation.</li>
+              <li>Assisted inventory management and coordinated with supervisors for workflow efficiency.</li>
             </ul>
           </div>
           <div class="t-right"></div>
@@ -185,25 +193,25 @@
       <div class="grid">
         <div class="p tilt">
           <h4>StyleLoft — Fashion E-Commerce System</h4>
-          <small>Java, JSP • Admin CRUD • Cart & Payment Validation • Laravel & Git workflow</small>
+          <small>Java, JSP • Admin CRUD • Cart & Payment Validation • Used Laravel & Git for development workflow</small>
           <ul>
-            <li>Order history, cancel & return functions.</li>
-            <li>Admin modules for customers and orders (CRUD).</li>
+            <li>Implemented order history, cancel & return functions.</li>
+            <li>Built admin modules for managing customers and orders (CRUD).</li>
           </ul>
         </div>
         <div class="p tilt">
           <h4>Train Ticketing System</h4>
           <small>C • Team assignment • File handling & CRUD</small>
           <ul>
-            <li>Add, search, edit, display & remove schedule features.</li>
-            <li>Efficient file I/O for Train Schedule Module.</li>
+            <li>Developed add, search, edit, display, and remove schedule features.</li>
+            <li>Responsible for the Train Schedule Module with efficient file I/O.</li>
           </ul>
         </div>
         <div class="p tilt">
           <h4>CGPA Counting System</h4>
           <small>C • Individual project</small>
           <ul>
-            <li>User-friendly GPA & CGPA calculator interface.</li>
+            <li>User-friendly interface for GPA & CGPA calculation and display.</li>
           </ul>
         </div>
       </div>
@@ -214,7 +222,7 @@
     </footer>
   </main>
 
-  <!-- Lightbox for click-to-zoom -->
+  <!-- Lightbox for tap-to-zoom -->
   <div id="lightbox" aria-hidden="true">
     <img id="lightbox-img" alt="Zoomed portrait of Loh Kher Qin">
     <button id="lightbox-close" aria-label="Close">×</button>
